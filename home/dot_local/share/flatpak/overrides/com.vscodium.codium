@@ -1,3 +1,2 @@
 [Context]
-sockets=gpg-agent
-filesystems=xdg-run/gnupg;xdg-config/git:ro;~/Android;~/Projects;~/Playground;xdg-data;!host
+filesystems=xdg-data;~/Playground;~/Projects;~/Android;xdg-config/git:ro
