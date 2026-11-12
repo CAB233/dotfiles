@@ -33,7 +33,7 @@ user_pref("signon.privateBrowsingCapture.enabled", false);
 user_pref("network.auth.subresource-http-auth-allow", 1);
 user_pref("editor.truncate_user_pastes", false);
 user_pref("pdfjs.enableScripting", false);
-user_pref("extensions.enabledScopes", 5);
+user_pref("extensions.enabledScopes", 7);
 user_pref("network.http.referer.XOriginTrimmingPolicy", 2);
 user_pref("privacy.userContext.ui.enabled", true);
 user_pref("browser.safebrowsing.downloads.remote.enabled", false);
@@ -102,8 +102,6 @@ user_pref("findbar.highlightAll", true);
 /* FirefoxCSS */
 user_pref("svg.context-properties.content.enabled", true);
 user_pref("layout.css.has-selector.enabled", true);
-user_pref("browser.display.background_color", "#eee");
-user_pref("browser.display.background_color.dark", "#222");
 user_pref("browser.tabs.searchclipboardfor.middleclick", false);
 user_pref("toolkit.tabbox.switchByScrolling", true);
 user_pref("browser.urlbar.suggest.openpage", false);
