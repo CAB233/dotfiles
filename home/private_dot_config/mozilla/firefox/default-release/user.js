@@ -33,7 +33,6 @@ user_pref("signon.privateBrowsingCapture.enabled", false);
 user_pref("network.auth.subresource-http-auth-allow", 1);
 user_pref("editor.truncate_user_pastes", false);
 user_pref("pdfjs.enableScripting", false);
-user_pref("extensions.enabledScopes", 7);
 user_pref("network.http.referer.XOriginTrimmingPolicy", 2);
 user_pref("privacy.userContext.ui.enabled", true);
 user_pref("browser.safebrowsing.downloads.remote.enabled", false);
@@ -131,6 +130,9 @@ user_pref("browser.tabs.loadBookmarksInTabs", true);
 
 /* 分数缩放 */
 user_pref("widget.wayland.fractional-scale.enabled", false);
+
+/* 刷新率 */
+user_pref("layout.frame_rate", 160);
 
 /****************************************************************************
  * SECTION: SMOOTHFOX                                                       *
