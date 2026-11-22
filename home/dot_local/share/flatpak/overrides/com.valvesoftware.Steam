@@ -3,3 +3,6 @@ filesystems=~/Games:create
 
 [Environment]
 XMODIFIERS=@im=fcitx
+
+[System Bus Policy]
+org.freedesktop.NetworkManager=talk
