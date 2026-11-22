@@ -1,5 +1,5 @@
 function _login
-    if not __is_ssh
+    if not __is_server; and not __is_ssh
         return
     end
 
