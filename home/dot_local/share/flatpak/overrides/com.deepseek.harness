@@ -1,3 +1,3 @@
 [Context]
 sockets=ssh-auth
-filesystems=xdg-run/gnupg:ro;xdg-config/git:ro;~/Projects/;~/Android;xdg-data;xdg-cache;host-os
+filesystems=xdg-cache;xdg-data;~/Android;~/Projects/;xdg-config/git:ro;xdg-run/gnupg;host-os
