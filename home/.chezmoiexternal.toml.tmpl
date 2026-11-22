@@ -45,7 +45,7 @@
     refreshPeriod = "168h"
     stripComponents = 1
     include = ["*/parfait/**", "*/userChrome.css", "*/userContent.css"]
-{{- end }}
+{{- end -}}
 
 {{- if and (eq .profile "server") (not (lookPath "wcurl")) }}
 [".local/bin/wcurl"]
