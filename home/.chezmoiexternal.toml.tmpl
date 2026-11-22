@@ -45,4 +45,12 @@
     refreshPeriod = "168h"
     stripComponents = 1
     include = ["*/parfait/**", "*/userChrome.css", "*/userContent.css"]
+{{- end }}
+
+{{- if and (eq .profile "server") (not (lookPath "wcurl")) }}
+[".local/bin/wcurl"]
+    type = "file"
+    url = "https://raw.githubusercontent.com/curl/wcurl/refs/heads/main/wcurl"
+    executable = true
+    refreshPeriod = "168h"
 {{- end -}}
