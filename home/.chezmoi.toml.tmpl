@@ -7,6 +7,7 @@
 {{- end -}}
 
 {{ if and (eq $profile "master") (eq .chezmoi.os "linux") -}}
+progress = false
 encryption = "age"
 [age]
 identity = "~/.config/chezmoi/key.txt"
