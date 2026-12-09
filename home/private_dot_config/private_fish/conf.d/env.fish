@@ -47,6 +47,7 @@ x WINEPREFIX                $XDG_DATA_HOME/wineprefixes/default
 x _JAVA_OPTIONS             -Djava.util.prefs.userRoot=$XDG_CONFIG_HOME/java
 x WINEPREFIX                $XDG_DATA_HOME/wineprefixes/default
 x PARALLEL_HOME             $XDG_CONFIG_HOME/parallel
+x SSH_AUTH_SOCK             $XDG_RUNTIME_DIR/ssh-agent.socket
 
 # https://github.com/openai/codex/issues/1980
 x CODEX_HOME                $XDG_CONFIG_HOME/codex
@@ -68,9 +69,6 @@ x MICRO_TRUECOLOR 1
 # Input method module
 # https://wiki.archlinux.org/title/Fcitx5#Integration
 x XMODIFIERS @im=fcitx
-
-# https://github.com/danhper/fish-ssh-agent/blob/f10d95775352931796fd17f54e6bf2f910163d1b/conf.d/fish-ssh-agent.fish#L2C20-L2C20
-x SSH_ENV $HOME/.ssh/environment
 
 # https://wiki.archlinux.org/title/GnuPG#Configure_pinentry_to_use_the_correct_TTY
 x GPG_TTY (tty)
