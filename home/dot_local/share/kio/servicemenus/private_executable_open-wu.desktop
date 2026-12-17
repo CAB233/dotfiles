@@ -1,0 +1,18 @@
+[Desktop Entry]
+Name=Open in Wu
+Type=Service
+ServiceTypes=KonqPopupMenu/Plugin
+MimeType=inode/directory
+X-KDE-Priority=TopLevel
+Actions=open-in-wu;
+
+[Desktop Action open-in-wu]
+Name=Open in Wu
+Name[nl]=Openen in Wu
+Name[cs]=Otevřít ve Wu
+Name[es]=Abrir en Wu
+Name[pl]=Otwórz za pomocą Wu
+Name[zh]=在 Wu 中打开
+Name[zh_CN]=在 Wu 中打开
+Icon=wu
+Exec=env wu %u
