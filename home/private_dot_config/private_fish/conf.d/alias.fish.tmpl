@@ -18,10 +18,6 @@ alias yay paru
 alias up 'sudo dnf makecache --refresh && sudo dnf up'
 {{- end }}
 
-{{ if eq .profile "master" -}}
-alias code 'flatpak run com.vscodium.codium'
-{{- end }}
-
 function e
     for cmd in edit msedit
         if type -q $cmd
