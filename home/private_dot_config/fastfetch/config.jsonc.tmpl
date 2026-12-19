@@ -97,8 +97,13 @@
     },
     {
       "type": "disk",
+{{- if eq .chezmoi.os "windows" }}
+      "key": "{#separator}│  {#keys}󰋊 Disk (C:)",
+      "folders": "C:/"
+{{- else }}
       "key": "{#separator}│  {#keys}󰋊 Disk (/)",
       "folders": "/"
+{{- end }}
     },
     {
       "type": "custom",

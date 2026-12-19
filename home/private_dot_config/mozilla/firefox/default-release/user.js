@@ -129,7 +129,7 @@ user_pref("browser.contentblocking.category", "standard");
 user_pref("browser.tabs.loadBookmarksInTabs", true);
 
 /* 分数缩放 */
-user_pref("widget.wayland.fractional-scale.enabled", false);
+//user_pref("widget.wayland.fractional-scale.enabled", false);
 
 /* 刷新率 */
 user_pref("layout.frame_rate", 160);
