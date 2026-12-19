@@ -15,9 +15,17 @@ key.txt.age
 !.local/bin/wcurl
 {{ if eq .chezmoi.os "linux" -}}
 !.config/fish/
-!.config/fish/**
+!.config/fish/*.fish
+!.config/fish/conf.d/
+!.config/fish/conf.d/**
+!.config/fish/functions/
+!.config/fish/functions/**
+!.config/fish/completions/
+!.config/fish/completions/**
 {{ end -}}
 {{ end -}}
+
+.config/fish/fish_variables
 
 {{ if ne .chezmoi.os "linux" -}}
 .config/fish/
