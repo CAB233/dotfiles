@@ -1,5 +1,5 @@
 [Desktop Entry]
-Name = Open in Zed
+Name=Open in Zed
 Type=Service
 ServiceTypes=KonqPopupMenu/Plugin
 MimeType=inode/directory
