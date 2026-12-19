@@ -1,36 +1,52 @@
-{{- if eq .profile "master" -}}
-[".config/mpv/scripts/modernz.lua"]
+{{- if and (eq .profile "master") (or (eq .chezmoi.os "linux") (eq .chezmoi.os "windows")) -}}
+{{- $mpvDir := ".config/mpv" -}}
+{{- $firefoxDir := ".config/mozilla/firefox" -}}
+{{- if eq .chezmoi.os "windows" -}}
+{{-     $mpvDir = "AppData/Roaming/mpv" -}}
+{{-     $firefoxDir = "AppData/Roaming/Mozilla/Firefox" -}}
+{{- end -}}
+
+["{{ $mpvDir }}/scripts/modernz.lua"]
     type = "file"
     url = {{ gitHubLatestReleaseAssetURL "Samillion/ModernZ" "modernz.lua" | quote }}
     refreshPeriod = "168h"
 
-[".config/mpv/scripts/inputevent.lua"]
+["{{ $mpvDir }}/scripts/inputevent.lua"]
     type = "file"
     url = "https://raw.githubusercontent.com/natural-harmonia-gropius/input-event/refs/heads/master/inputevent.lua"
     refreshPeriod = "168h"
 
-[".config/mpv/fonts/modernz-icons.ttf"]
+["{{ $mpvDir }}/fonts/modernz-icons.ttf"]
     type = "file"
     url = {{ gitHubLatestReleaseAssetURL "Samillion/ModernZ" "modernz-icons.ttf" | quote }}
     refreshPeriod = "168h"
 
-[".config/mpv/script-opts/modernz-locale.json"]
+["{{ $mpvDir }}/script-opts/modernz-locale.json"]
     type = "file"
     url = "https://raw.githubusercontent.com/Samillion/ModernZ/refs/heads/main/extras/locale/modernz-locale.json"
     refreshPeriod = "168h"
 
-[".config/mpv/scripts/autoload.lua"]
+["{{ $mpvDir }}/scripts/autoload.lua"]
     type = "file"
     url = "https://raw.githubusercontent.com/mpv-player/mpv/refs/heads/master/TOOLS/lua/autoload.lua"
     refreshPeriod = "168h"
 
-[".config/mpv/shaders/AnimeJaNaiV3L1_HD_x2.glsl"]
+["{{ $mpvDir }}/shaders/AnimeJaNaiV3L1_HD_x2.glsl"]
     type = "file"
     url = "https://raw.githubusercontent.com/dyphire/mpv-config/refs/heads/master/shaders/AnimeJaNai/AnimeJaNaiV3L1_HD_x2.glsl"
 
-[".config/mpv/shaders/Ani4Kv2_ArtCNN_C4F32_i2_CMP.glsl"]
+["{{ $mpvDir }}/shaders/Ani4Kv2_ArtCNN_C4F32_i2_CMP.glsl"]
     type = "file"
     url = "https://github.com/Sirosky/Upscale-Hub/releases/download/Ani4k-v2-ArtCNN/Ani4Kv2_ArtCNN_C4F32_i2_CMP.glsl"
+
+["{{ $firefoxDir }}/{{ .firefox.profile }}/chrome/"]
+    type = "archive"
+    url = {{ (gitHubLatestRelease "reizumii/parfait").TagName | toString | printf "https://github.com/reizumii/parfait/archive/refs/tags/%s.zip" | quote }}
+    refreshPeriod = "168h"
+    stripComponents = 1
+    include = ["*/parfait/**", "*/userChrome.css", "*/userContent.css"]
+
+{{- if eq .chezmoi.os "linux" }}
 
 [".local/share/fcitx5/themes/"]
     type = "archive"
@@ -38,16 +54,10 @@
     refreshPeriod = "168h"
     stripComponents = 1
     include = ["*/mellow-wechat/**", "*/mellow-wechat-dark/**"]
-
-[".config/mozilla/firefox/{{ .firefox.profile }}/chrome/"]
-    type = "archive"
-    url = {{ (gitHubLatestRelease "reizumii/parfait").TagName | toString | printf "https://github.com/reizumii/parfait/archive/refs/tags/%s.zip" | quote }}
-    refreshPeriod = "168h"
-    stripComponents = 1
-    include = ["*/parfait/**", "*/userChrome.css", "*/userContent.css"]
+{{- end }}
 {{- end -}}
 
-{{- if and (eq .profile "server") (not (lookPath "wcurl")) }}
+{{- if and (eq .profile "server") (eq .chezmoi.os "linux") (not (lookPath "wcurl")) }}
 [".local/bin/wcurl"]
     type = "file"
     url = "https://raw.githubusercontent.com/curl/wcurl/refs/heads/main/wcurl"

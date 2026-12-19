@@ -1,19 +1,30 @@
+{{- $osId := "" -}}
+{{- if hasKey .chezmoi "osRelease" -}}
+{{-     $osId = dig "id" "" .chezmoi.osRelease -}}
+{{- end -}}
 key.txt.age
 
 {{ if eq .profile "server" -}}
 **
 !.config/
-!.config/bat/
-!.config/bat/**
 !.config/fastfetch/
 !.config/fastfetch/**
+{{ if eq .chezmoi.os "windows" -}}
+!AppData/
+!AppData/Roaming/
+!AppData/Roaming/bat/
+!AppData/Roaming/bat/**
+{{ else -}}
+!.config/bat/
+!.config/bat/**
 !.config/nano/
 !.config/nano/**
 !.config/npm/
 !.config/npm/**
 !.config/wgetrc
-!.local/bin/wcurl
+{{ end -}}
 {{ if eq .chezmoi.os "linux" -}}
+!.local/bin/wcurl
 !.config/fish/
 !.config/fish/*.fish
 !.config/fish/conf.d/
@@ -27,7 +38,40 @@ key.txt.age
 
 .config/fish/fish_variables
 
+{{ if ne .chezmoi.os "windows" -}}
+AppData/
+AppData/**
+{{ end -}}
+
 {{ if ne .chezmoi.os "linux" -}}
+.config/aria2/
+.config/aria2/**
+.config/bat/
+.config/bat/**
 .config/fish/
 .config/fish/**
+.config/fontconfig/
+.config/fontconfig/**
+.config/mozilla/
+.config/mozilla/**
+.config/mpv/
+.config/mpv/**
+.config/nano/
+.config/nano/**
+.config/npm/
+.config/npm/**
+.config/paru/
+.config/paru/**
+.config/plasma-workspace/
+.config/plasma-workspace/**
+.config/systemd/
+.config/systemd/**
+.config/wgetrc
+.config/zed/
+.config/zed/**
+.local/
+.local/**
+{{ else if ne $osId "arch" -}}
+.config/paru/
+.config/paru/**
 {{ end -}}
