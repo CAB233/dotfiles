@@ -1,4 +1,4 @@
-#!/bin/env fish
+#!/usr/bin/env fish
 # Use dedicated fake $HOME to run app
 
 set status_error_arg_missing    1
