@@ -11,9 +11,12 @@ alias x 'set --global --export'
 
 # 自定义部分
 alias yarn 'yarn --use-yarnrc "$XDG_CONFIG_HOME/yarn/config"'
+alias agy 'agy --gemini_dir "$XDG_DATA_HOME/gemini"'
+
 if type -q micro
     alias m micro
 end
+
 if type -q eza
     alias ls 'eza --time-style long-iso --modified --group-directories-first --icons=auto'
 end
