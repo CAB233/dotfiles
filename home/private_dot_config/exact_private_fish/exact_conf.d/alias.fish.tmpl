@@ -1,3 +1,7 @@
+{{- $osId := "" -}}
+{{- if hasKey .chezmoi "osRelease" -}}
+{{-     $osId = dig "id" "" .chezmoi.osRelease -}}
+{{- end -}}
 # 与 abbr.fish 相反，变量不会被展开
 # https://fishshell.com/docs/current/cmds/alias.html
 
@@ -6,15 +10,19 @@ alias a 'abbr --add --global'
 alias x 'set --global --export'
 
 # 自定义部分
-alias m micro
 alias yarn 'yarn --use-yarnrc "$XDG_CONFIG_HOME/yarn/config"'
-alias ls 'eza --time-style long-iso --modified --group-directories-first --icons=auto'
+if type -q micro
+    alias m micro
+end
+if type -q eza
+    alias ls 'eza --time-style long-iso --modified --group-directories-first --icons=auto'
+end
 
-{{- if eq .chezmoi.osRelease.id "arch" }}
+{{- if eq $osId "arch" }}
 alias yay paru
 {{- end }}
 
-{{- if eq .chezmoi.osRelease.id "fedora" }}
+{{- if eq $osId "fedora" }}
 alias up 'sudo dnf makecache --refresh && sudo dnf up'
 {{- end }}
 

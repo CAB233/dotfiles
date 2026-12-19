@@ -1,0 +1,7 @@
+function __is_server
+{{- if eq .profile "server" }}
+    return 0
+{{- else }}
+    return 1
+{{- end }}
+end

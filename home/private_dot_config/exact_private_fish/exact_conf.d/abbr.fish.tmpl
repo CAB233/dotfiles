@@ -1,3 +1,7 @@
+{{- $osId := "" -}}
+{{- if hasKey .chezmoi "osRelease" -}}
+{{-     $osId = dig "id" "" .chezmoi.osRelease -}}
+{{- end -}}
 # 输入变量后<空格>会展开为实际命令
 # https://fishshell.com/docs/current/cmds/abbr
 
@@ -10,6 +14,6 @@ or exit # only add abbreviations under interactive sessions
 a s sudo
 a ff fastfetch
 
-{{- if eq .chezmoi.osRelease.id "arch" }}
+{{- if eq $osId "arch" }}
 a aur 'updpkgsums; makepkg --printsrcinfo > .SRCINFO'
 {{- end }}

@@ -1,3 +1,3 @@
 function su
-    /bin/su --shell=/usr/bin/fish $argv
+    /bin/su --shell=(status fish-path) $argv
 end
